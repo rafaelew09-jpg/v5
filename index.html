@@ -1,0 +1,972 @@
+# UP Agência — HTML Único Premium (GitHub Pages)
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UP Agência | Marketing que gera crescimento previsível</title>
+<meta name="description" content="A UP Agência transforma empresas em máquinas de geração de leads e crescimento previsível." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--green:#57999B;
+--green-light:#7cc2c4;
+--green-dark:#376e70;
+--light:#F2F2F2;
+--gray:#606060;
+--dark:#0F0F0F;
+--dark-2:#161616;
+--dark-3:#1D1D1D;
+--border:rgba(255,255,255,.08);
+--glass:rgba(255,255,255,.05);
+--shadow:0 20px 60px rgba(0,0,0,.45);
+--gradient:linear-gradient(135deg,#57999B 0%,#7cc2c4 100%);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+background:var(--dark);
+font-family:'Inter',sans-serif;
+color:var(--light);
+overflow-x:hidden;
+line-height:1.6;
+}
+
+h1,h2,h3,h4{font-family:'Outfit',sans-serif;line-height:1.1}
+
+a{text-decoration:none}
+
+.bg-grid{
+position:fixed;
+inset:0;
+background-image:
+linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+background-size:50px 50px;
+mask-image:radial-gradient(circle at center, black 20%, transparent 80%);
+pointer-events:none;
+z-index:-3;
+}
+
+.blob{
+position:fixed;
+width:500px;
+height:500px;
+background:radial-gradient(circle,var(--green) 0%,transparent 70%);
+opacity:.12;
+filter:blur(80px);
+pointer-events:none;
+z-index:-2;
+animation:float 14s ease-in-out infinite;
+}
+
+.blob.one{top:-100px;left:-120px}
+.blob.two{bottom:-200px;right:-150px;animation-delay:2s}
+
+@keyframes float{
+0%,100%{transform:translateY(0px) translateX(0px)}
+50%{transform:translateY(-40px) translateX(20px)}
+}
+
+header{
+position:fixed;
+width:100%;
+top:0;
+z-index:999;
+padding:18px 0;
+transition:.4s ease;
+}
+
+header.scrolled{
+background:rgba(15,15,15,.75);
+backdrop-filter:blur(20px);
+border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+nav{
+max-width:1400px;
+margin:auto;
+padding:0 28px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.logo img{
+height:52px;
+filter:drop-shadow(0 0 20px rgba(87,153,155,.35));
+}
+
+.nav-links{
+display:flex;
+gap:38px;
+list-style:none;
+}
+
+.nav-links a{
+color:rgba(255,255,255,.7);
+font-size:.95rem;
+transition:.3s;
+position:relative;
+}
+
+.nav-links a::after{
+content:'';
+position:absolute;
+left:0;
+bottom:-8px;
+width:0;
+height:2px;
+background:var(--green);
+transition:.3s;
+}
+
+.nav-links a:hover{
+color:#fff;
+}
+
+.nav-links a:hover::after{
+width:100%;
+}
+
+.btn-primary{
+background:var(--gradient);
+color:#081010;
+padding:16px 28px;
+border-radius:999px;
+font-weight:700;
+display:inline-flex;
+align-items:center;
+gap:10px;
+transition:.35s;
+box-shadow:0 12px 40px rgba(87,153,155,.35);
+}
+
+.btn-primary:hover{
+transform:translateY(-4px) scale(1.02);
+box-shadow:0 20px 50px rgba(87,153,155,.45);
+}
+
+.btn-outline{
+padding:15px 28px;
+border-radius:999px;
+border:1px solid rgba(255,255,255,.12);
+color:#fff;
+transition:.35s;
+}
+
+.btn-outline:hover{
+border-color:var(--green);
+background:rgba(87,153,155,.08);
+}
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+position:relative;
+padding-top:120px;
+overflow:hidden;
+}
+
+.hero::before{
+content:'';
+position:absolute;
+inset:0;
+background:
+radial-gradient(circle at top left, rgba(87,153,155,.22), transparent 35%),
+radial-gradient(circle at bottom right, rgba(87,153,155,.12), transparent 35%);
+}
+
+.hero-inner{
+max-width:1400px;
+margin:auto;
+padding:0 28px;
+display:grid;
+grid-template-columns:1.1fr 1fr;
+gap:60px;
+align-items:center;
+}
+
+.badge{
+display:inline-flex;
+align-items:center;
+gap:10px;
+padding:10px 18px;
+border-radius:999px;
+background:rgba(87,153,155,.12);
+border:1px solid rgba(87,153,155,.2);
+font-size:.85rem;
+margin-bottom:28px;
+}
+
+.badge span{
+width:8px;
+height:8px;
+background:var(--green-light);
+border-radius:50%;
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+0%,100%{transform:scale(1);opacity:1}
+50%{transform:scale(1.5);opacity:.5}
+}
+
+.hero h1{
+font-size:clamp(3rem,6vw,6rem);
+margin-bottom:24px;
+letter-spacing:-3px;
+}
+
+.hero h1 span{
+background:var(--gradient);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+font-size:1.15rem;
+color:rgba(255,255,255,.72);
+max-width:620px;
+margin-bottom:40px;
+}
+
+.hero-actions{
+display:flex;
+gap:16px;
+flex-wrap:wrap;
+margin-bottom:38px;
+}
+
+.quick-proof{
+display:flex;
+gap:26px;
+flex-wrap:wrap;
+}
+
+.quick-proof div{
+display:flex;
+flex-direction:column;
+}
+
+.quick-proof strong{
+font-size:1.8rem;
+font-family:'Outfit',sans-serif;
+color:var(--green-light);
+}
+
+.quick-proof span{
+font-size:.9rem;
+color:rgba(255,255,255,.6);
+}
+
+.dashboard{
+position:relative;
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.08);
+border-radius:32px;
+padding:30px;
+backdrop-filter:blur(24px);
+box-shadow:var(--shadow);
+overflow:hidden;
+}
+
+.dashboard::before{
+content:'';
+position:absolute;
+inset:0;
+background:linear-gradient(135deg,rgba(87,153,155,.12),transparent 60%);
+}
+
+.graph{
+height:260px;
+border-radius:24px;
+background:linear-gradient(180deg, rgba(87,153,155,.22), rgba(255,255,255,.02));
+position:relative;
+overflow:hidden;
+margin-bottom:20px;
+}
+
+.graph svg{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+}
+
+.floating-card{
+position:absolute;
+background:rgba(20,20,20,.92);
+border:1px solid rgba(255,255,255,.08);
+border-radius:18px;
+padding:16px 18px;
+backdrop-filter:blur(18px);
+box-shadow:var(--shadow);
+animation:floatCard 6s ease-in-out infinite;
+}
+
+.floating-card.one{top:20px;right:-30px}
+.floating-card.two{bottom:20px;left:-30px;animation-delay:2s}
+
+@keyframes floatCard{
+0%,100%{transform:translateY(0px)}
+50%{transform:translateY(-12px)}
+}
+
+.floating-card strong{
+display:block;
+font-size:1.4rem;
+color:var(--green-light);
+font-family:'Outfit',sans-serif;
+}
+
+section{
+padding:110px 0;
+position:relative;
+}
+
+.container{
+max-width:1400px;
+margin:auto;
+padding:0 28px;
+}
+
+.section-head{
+text-align:center;
+margin-bottom:70px;
+}
+
+.section-head span{
+color:var(--green-light);
+text-transform:uppercase;
+letter-spacing:2px;
+font-size:.8rem;
+}
+
+.section-head h2{
+font-size:clamp(2.3rem,5vw,4rem);
+margin:18px 0;
+}
+
+.section-head p{
+max-width:720px;
+margin:auto;
+color:rgba(255,255,255,.65);
+}
+
+.marquee{
+overflow:hidden;
+border-top:1px solid rgba(255,255,255,.06);
+border-bottom:1px solid rgba(255,255,255,.06);
+background:#131313;
+padding:22px 0;
+}
+
+.marquee-track{
+display:flex;
+gap:70px;
+width:max-content;
+animation:marquee 28s linear infinite;
+}
+
+.marquee-track div{
+font-family:'Outfit',sans-serif;
+font-weight:700;
+letter-spacing:2px;
+color:rgba(255,255,255,.55);
+text-transform:uppercase;
+}
+
+@keyframes marquee{
+100%{transform:translateX(-50%)}
+}
+
+.case-bar{
+display:flex;
+gap:18px;
+overflow:hidden;
+margin-top:50px;
+}
+
+.case-track{
+display:flex;
+gap:18px;
+width:max-content;
+animation:cases 22s linear infinite;
+}
+
+@keyframes cases{
+100%{transform:translateX(-50%)}
+}
+
+.case-item{
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.06);
+padding:14px 24px;
+border-radius:999px;
+white-space:nowrap;
+font-weight:600;
+}
+
+.services-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:24px;
+}
+
+.card{
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.08);
+border-radius:28px;
+padding:34px;
+transition:.45s;
+position:relative;
+overflow:hidden;
+}
+
+.card::before{
+content:'';
+position:absolute;
+inset:0;
+background:linear-gradient(135deg,rgba(87,153,155,.12),transparent 50%);
+opacity:0;
+transition:.45s;
+}
+
+.card:hover::before{opacity:1}
+
+.card:hover{
+transform:translateY(-8px);
+border-color:rgba(87,153,155,.35);
+box-shadow:var(--shadow);
+}
+
+.card-icon{
+width:68px;
+height:68px;
+border-radius:18px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:rgba(87,153,155,.12);
+font-size:1.8rem;
+margin-bottom:24px;
+}
+
+.card h3{
+font-size:1.5rem;
+margin-bottom:14px;
+}
+
+.card p{
+color:rgba(255,255,255,.65);
+}
+
+.testimonials{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:22px;
+margin-top:50px;
+}
+
+.testimonial{
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.06);
+padding:26px;
+border-radius:24px;
+}
+
+.avatar{
+width:52px;
+height:52px;
+border-radius:50%;
+background:var(--gradient);
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:800;
+color:#081010;
+margin-bottom:18px;
+}
+
+.testimonial p{
+color:rgba(255,255,255,.72);
+font-size:.95rem;
+margin-bottom:18px;
+}
+
+.testimonial strong{
+display:block;
+font-family:'Outfit',sans-serif;
+}
+
+.cta-box{
+background:linear-gradient(135deg, rgba(87,153,155,.18), rgba(255,255,255,.03));
+border:1px solid rgba(255,255,255,.08);
+border-radius:36px;
+padding:70px;
+text-align:center;
+position:relative;
+overflow:hidden;
+backdrop-filter:blur(24px);
+}
+
+.cta-box::before{
+content:'';
+position:absolute;
+width:500px;
+height:500px;
+background:radial-gradient(circle, rgba(87,153,155,.22), transparent 70%);
+top:-240px;
+right:-120px;
+}
+
+.cta-box h2{
+font-size:clamp(2.4rem,5vw,4.4rem);
+margin-bottom:20px;
+}
+
+.cta-box p{
+max-width:700px;
+margin:0 auto 40px;
+color:rgba(255,255,255,.72);
+}
+
+.footer{
+background:#121212;
+border-top:1px solid rgba(255,255,255,.06);
+padding:90px 0 40px;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:1.4fr 1fr 1fr 1fr;
+gap:40px;
+margin-bottom:50px;
+}
+
+.footer-logo img{
+height:58px;
+margin-bottom:20px;
+}
+
+.footer p{
+color:rgba(255,255,255,.6);
+}
+
+.footer h4{
+margin-bottom:18px;
+font-size:1rem;
+}
+
+.footer ul{
+list-style:none;
+}
+
+.footer li{
+margin-bottom:14px;
+}
+
+.footer a{
+color:rgba(255,255,255,.6);
+transition:.3s;
+}
+
+.footer a:hover{
+color:var(--green-light);
+padding-left:6px;
+}
+
+.footer-bottom{
+padding-top:24px;
+border-top:1px solid rgba(255,255,255,.06);
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:18px;
+color:rgba(255,255,255,.45);
+font-size:.9rem;
+}
+
+.whatsapp-sticky{
+position:fixed;
+left:20px;
+bottom:20px;
+z-index:999;
+background:var(--gradient);
+color:#081010;
+padding:16px 22px;
+border-radius:999px;
+font-weight:800;
+box-shadow:0 18px 40px rgba(87,153,155,.35);
+animation:floatCard 5s ease-in-out infinite;
+}
+
+@media(max-width:1100px){
+.hero-inner,
+.services-grid,
+.testimonials,
+.footer-grid{
+grid-template-columns:1fr 1fr;
+}
+}
+
+@media(max-width:768px){
+.nav-links{display:none}
+.hero-inner,
+.services-grid,
+.testimonials,
+.footer-grid{
+grid-template-columns:1fr;
+}
+.hero-actions{
+flex-direction:column;
+}
+.cta-box{
+padding:40px 26px;
+}
+.hero h1{
+letter-spacing:-1px;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="blob one"></div>
+<div class="blob two"></div>
+
+<header id="header">
+<nav>
+<a class="logo" href="#">
+<img src="logo.svg" alt="UP Agência">
+</a>
+
+<ul class="nav-links">
+<li><a href="#servicos">Serviços</a></li>
+<li><a href="#provas">Provas Sociais</a></li>
+<li><a href="#cases">Cases</a></li>
+<li><a href="#cta">Contato</a></li>
+</ul>
+
+<a href="#cta" class="btn-primary">Falar com especialista</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="hero-inner">
+
+<div>
+<div class="badge">
+<span></span>
+Marketing B2B de alta performance
+</div>
+
+<h1>
+Transformamos marketing em <span>crescimento previsível.</span>
+</h1>
+
+<p>
+A UP Agência combina estratégia, criatividade e performance para transformar empresas em máquinas de geração de leads, autoridade e vendas.
+</p>
+
+<div class="hero-actions">
+<a href="#cta" class="btn-primary">Quero crescer agora</a>
+<a href="#servicos" class="btn-outline">Conhecer soluções</a>
+</div>
+
+<div class="quick-proof">
+<div>
+<strong>+350%</strong>
+<span>Crescimento médio</span>
+</div>
+<div>
+<strong>120+</strong>
+<span>Empresas atendidas</span>
+</div>
+<div>
+<strong>98%</strong>
+<span>Satisfação dos clientes</span>
+</div>
+</div>
+</div>
+
+<div class="dashboard">
+<div class="graph">
+<svg viewBox="0 0 500 260" preserveAspectRatio="none">
+<path d="M0 220 C100 180, 180 190, 240 120 C310 40, 400 90, 500 20" fill="none" stroke="#7cc2c4" stroke-width="5" stroke-linecap="round"/>
+</svg>
+</div>
+
+<div class="floating-card one">
+<strong>R$ 50M+</strong>
+<span>Pipeline gerado</span>
+</div>
+
+<div class="floating-card two">
+<strong>4.8x ROI</strong>
+<span>Média dos clientes</span>
+</div>
+</div>
+
+</div>
+</section>
+
+<div class="marquee">
+<div class="marquee-track">
+<div>Inbound Marketing</div>
+<div>Growth Marketing</div>
+<div>SEO Estratégico</div>
+<div>Automação</div>
+<div>Branding</div>
+<div>Performance</div>
+<div>Social Media</div>
+<div>ABM</div>
+<div>Inbound Marketing</div>
+<div>Growth Marketing</div>
+<div>SEO Estratégico</div>
+<div>Automação</div>
+</div>
+</div>
+
+<section id="cases">
+<div class="container">
+<div class="section-head">
+<span>Cases de sucesso</span>
+<h2>Empresas que aceleraram com a UP</h2>
+<p>Cases fictícios para composição visual estratégica da landing page.</p>
+</div>
+
+<div class="case-bar">
+<div class="case-track">
+<div class="case-item">Vertex Tech +420%</div>
+<div class="case-item">Nexa Group +310%</div>
+<div class="case-item">Prime Scale +510%</div>
+<div class="case-item">Atlas B2B +290%</div>
+<div class="case-item">Blackstone Digital +370%</div>
+<div class="case-item">Vision Company +460%</div>
+<div class="case-item">Orbit Solutions +180%</div>
+<div class="case-item">Flow Enterprise +250%</div>
+<div class="case-item">Apex Growth +540%</div>
+<div class="case-item">Evox Business +330%</div>
+<div class="case-item">Vertex Tech +420%</div>
+<div class="case-item">Nexa Group +310%</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="servicos">
+<div class="container">
+<div class="section-head">
+<span>Soluções UP</span>
+<h2>Estratégias para crescimento escalável</h2>
+<p>Do branding à geração de leads. Da aquisição à retenção.</p>
+</div>
+
+<div class="services-grid">
+
+<div class="card">
+<div class="card-icon">🚀</div>
+<h3>Growth Marketing</h3>
+<p>Estratégias orientadas por dados para crescimento acelerado, previsível e sustentável.</p>
+</div>
+
+<div class="card">
+<div class="card-icon">🎯</div>
+<h3>Geração de Leads</h3>
+<p>Captação inteligente de oportunidades comerciais qualificadas para escalar vendas.</p>
+</div>
+
+<div class="card">
+<div class="card-icon">📈</div>
+<h3>Performance Ads</h3>
+<p>Campanhas de alta performance focadas em ROI, aquisição e crescimento contínuo.</p>
+</div>
+
+<div class="card">
+<div class="card-icon">🧠</div>
+<h3>Branding Estratégico</h3>
+<p>Construção de marcas fortes, premium e memoráveis para diferenciação real.</p>
+</div>
+
+<div class="card">
+<div class="card-icon">⚡</div>
+<h3>Automação</h3>
+<p>Fluxos inteligentes de nutrição, CRM e relacionamento para aumentar conversão.</p>
+</div>
+
+<div class="card">
+<div class="card-icon">💬</div>
+<h3>Social Media</h3>
+<p>Conteúdo estratégico para gerar autoridade, percepção premium e desejo.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="provas">
+<div class="container">
+<div class="section-head">
+<span>Provas sociais</span>
+<h2>Empresas que confiaram na UP</h2>
+<p>Relacionamentos sólidos, resultados consistentes e crescimento previsível.</p>
+</div>
+
+<div class="testimonials">
+
+<div class="testimonial">
+<div class="avatar">LS</div>
+<p>“A UP reorganizou completamente nosso posicionamento e transformou nossa geração de leads.”</p>
+<strong>Lucas Silva</strong>
+<span>CEO • Vertex Tech</span>
+</div>
+
+<div class="testimonial">
+<div class="avatar">AM</div>
+<p>“Saímos do marketing amador para uma operação profissional em menos de 90 dias.”</p>
+<strong>Amanda Martins</strong>
+<span>Diretora • Nexa Group</span>
+</div>
+
+<div class="testimonial">
+<div class="avatar">RF</div>
+<p>“O nível estratégico da UP parece de agência internacional. Resultado absurdo.”</p>
+<strong>Rafael Ferreira</strong>
+<span>Founder • Prime Scale</span>
+</div>
+
+<div class="testimonial">
+<div class="avatar">CB</div>
+<p>“Além da performance, a percepção da nossa marca mudou completamente.”</p>
+<strong>Camila Barros</strong>
+<span>CMO • Evox Business</span>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="cta">
+<div class="container">
+<div class="cta-box">
+<h2>
+Pronto para escalar sua empresa com marketing de verdade?
+</h2>
+
+<p>
+A UP Agência une estratégia, branding e performance para criar operações de marketing que realmente geram crescimento.
+</p>
+
+<div class="hero-actions" style="justify-content:center">
+<a href="https://wa.me/5511911297311" class="btn-primary">Falar no WhatsApp</a>
+<a href="mailto:rafaelew@hotmail.com" class="btn-outline">Enviar e-mail</a>
+</div>
+</div>
+</div>
+</section>
+
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+
+<div class="footer-logo">
+<img src="logo.svg" alt="UP Agência">
+<p>
+A UP Agência transforma empresas em marcas fortes através de estratégia, criatividade e performance.
+</p>
+</div>
+
+<div>
+<h4>Navegação</h4>
+<ul>
+<li><a href="#servicos">Serviços</a></li>
+<li><a href="#cases">Cases</a></li>
+<li><a href="#provas">Provas sociais</a></li>
+<li><a href="#cta">Contato</a></li>
+</ul>
+</div>
+
+<div>
+<h4>Serviços</h4>
+<ul>
+<li><a href="#">Growth Marketing</a></li>
+<li><a href="#">Performance</a></li>
+<li><a href="#">Branding</a></li>
+<li><a href="#">Automação</a></li>
+</ul>
+</div>
+
+<div>
+<h4>Contato</h4>
+<ul>
+<li><a href="mailto:rafaelew@hotmail.com">rafaelew@hotmail.com</a></li>
+<li><a href="tel:+5511911297311">(11) 91129-7311</a></li>
+<li><a href="#">Instagram</a></li>
+<li><a href="#">LinkedIn</a></li>
+</ul>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+<span>© 2026 UP Agência — Todos os direitos reservados.</span>
+<span>Feito com estratégia e propósito.</span>
+</div>
+</div>
+</footer>
+
+<a href="https://wa.me/5511911297311" class="whatsapp-sticky">
+💬 Falar no WhatsApp
+</a>
+
+<script>
+const header = document.getElementById('header');
+window.addEventListener('scroll',()=>{
+header.classList.toggle('scrolled',window.scrollY > 30)
+})
+
+const cards = document.querySelectorAll('.card,.testimonial,.cta-box');
+
+const observer = new IntersectionObserver((entries)=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.animate([
+{opacity:0, transform:'translateY(40px)'},
+{opacity:1, transform:'translateY(0px)'}
+],{
+duration:800,
+fill:'forwards',
+easing:'cubic-bezier(.2,.8,.2,1)'
+})
+}
+})
+},{threshold:.15})
+
+cards.forEach(card=>observer.observe(card))
+
+const blobs = document.querySelectorAll('.blob')
+
+window.addEventListener('mousemove',(e)=>{
+const x = e.clientX / window.innerWidth
+const y = e.clientY / window.innerHeight
+
+blobs.forEach((blob,index)=>{
+const speed = index === 0 ? 30 : -30
+blob.style.transform = `translate(${x * speed}px, ${y * speed}px)`
+})
+})
+</script>
+
+</body>
+</html>
+```
